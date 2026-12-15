@@ -1,0 +1,73 @@
+CLIENTE
+(parimpar_client.c)
+
+        |
+        | verificar_paridad_1()
+        v
+
+parimpar_clnt.c
+(código generado)
+
+        |
+        | serializa 8
+        v
+
+---------------- RED ----------------
+
+        |
+        v
+
+rpcbind
+
+        |
+        | ¿dónde está PARIMPAR_PROG?
+        v
+
+Servidor RPC
+
+        |
+        v
+
+parimpar_svc.c
+
+        |
+        | llama
+        v
+
+verificar_paridad_1_svc()
+
+(parimpar_server.c)
+
+        |
+        | calcula
+        | 8 % 2 == 0
+        v
+
+resultado.es_par = 1
+
+        |
+        v
+
+parimpar_xdr.c
+
+        |
+        | serializa resultado
+        v
+
+---------------- RED ----------------
+
+        |
+        v
+
+parimpar_clnt.c
+
+        |
+        | reconstruye resultado
+        v
+
+parimpar_client.c
+
+        |
+        v
+
+"El número es PAR"
